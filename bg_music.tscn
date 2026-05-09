@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://b18472g7xfpib"]
+
+[ext_resource type="AudioStream" uid="uid://70onwd1ionm6" path="res://2021-08-30_-_Boss_Time_-_www.FesliyanStudios.com.mp3" id="1_p1osb"]
+
+[node name="BG Music" type="AudioStreamPlayer2D" unique_id=279207563]
+stream = ExtResource("1_p1osb")
+volume_db = -22.356
+autoplay = true

@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://hh1lwkd62k37"]
+
+[ext_resource type="Script" uid="uid://v2p28x4ecb7j" path="res://hud.gd" id="1_64ctp"]
+[ext_resource type="FontFile" uid="uid://gpf7fluckq2e" path="res://fonts/Xolonium-Regular.ttf" id="2_8sq4i"]
+
+[sub_resource type="Theme" id="Theme_64ctp"]
+
+[sub_resource type="InputEventAction" id="InputEventAction_64ctp"]
+action = &"start_game"
+
+[sub_resource type="Shortcut" id="Shortcut_8sq4i"]
+events = [SubResource("InputEventAction_64ctp")]
+
+[node name="HUD" type="CanvasLayer" unique_id=1780365744]
+script = ExtResource("1_64ctp")
+
+[node name="ScoreLabel" type="Label" parent="." unique_id=1718434016]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -22.5
+offset_right = 22.5
+offset_bottom = 78.0
+grow_horizontal = 2
+theme_override_fonts/font = ExtResource("2_8sq4i")
+theme_override_font_sizes/font_size = 64
+text = "0"
+
+[node name="Message" type="Label" parent="." unique_id=1453991524]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -71.0
+offset_top = -11.5
+offset_right = 71.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_8sq4i")
+theme_override_font_sizes/font_size = 40
+text = "Dodge the Creeps!"
+
+[node name="StartButton" type="Button" parent="." unique_id=454807497]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -72.0
+offset_top = -168.0
+offset_right = 78.0
+offset_bottom = -118.0
+grow_horizontal = 2
+grow_vertical = 0
+theme = SubResource("Theme_64ctp")
+theme_override_colors/font_color = Color(0.8668805, 0.875462, 0.8871342, 1)
+theme_override_fonts/font = ExtResource("2_8sq4i")
+theme_override_font_sizes/font_size = 30
+shortcut = SubResource("Shortcut_8sq4i")
+text = "Start"
+
+[node name="MessageTimer" type="Timer" parent="." unique_id=568916586]
+wait_time = 2.0
+one_shot = true
+
+[node name="Powerups" type="Label" parent="." unique_id=134797243]
+offset_left = 8.0
+offset_top = 16.0
+offset_right = 91.0
+offset_bottom = 50.0
+theme_override_fonts/font = ExtResource("2_8sq4i")
+theme_override_font_sizes/font_size = 16
+
+[node name="PowerupPopup" type="Label" parent="." unique_id=768974127]
+offset_left = 148.0
+offset_top = 296.0
+offset_right = 336.0
+offset_bottom = 360.0
+theme_override_fonts/font = ExtResource("2_8sq4i")
+theme_override_font_sizes/font_size = 52
+
+[node name="PowerupsTimer" type="Label" parent="." unique_id=1528166845]
+offset_left = 8.0
+offset_top = 50.0
+offset_right = 91.0
+offset_bottom = 84.0
+theme_override_fonts/font = ExtResource("2_8sq4i")
+theme_override_font_sizes/font_size = 14
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="timeout" from="MessageTimer" to="." method="_on_message_timer_timeout"]

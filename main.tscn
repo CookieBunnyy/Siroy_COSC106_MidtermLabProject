@@ -1,0 +1,113 @@
+[gd_scene format=3 uid="uid://hnk8pgaql21h"]
+
+[ext_resource type="Script" uid="uid://daiphq0kds4ja" path="res://main.gd" id="1_h2yge"]
+[ext_resource type="PackedScene" uid="uid://dokiubf8qeyk5" path="res://player.tscn" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cg8vua531xr7m" path="res://mob.tscn" id="2_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://hh1lwkd62k37" path="res://hud.tscn" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://0tctciw3jhd0" path="res://art/layers/parallax-space-backgound.png" id="4_dg77c"]
+[ext_resource type="Script" uid="uid://cm6fo2gyd07r5" path="res://bigplanet.gd" id="5_w48qg"]
+[ext_resource type="Texture2D" uid="uid://b87n4unf4ee3r" path="res://art/layers/parallax-space-big-planet.png" id="5_ycdy4"]
+[ext_resource type="PackedScene" uid="uid://b18472g7xfpib" path="res://bg_music.tscn" id="6_7mycd"]
+[ext_resource type="Script" uid="uid://bioc2vo0cact4" path="res://ringplanet.gd" id="6_w48qg"]
+[ext_resource type="AudioStream" uid="uid://qw1n3iiyd6kf" path="res://art/gameover.wav" id="7_272bh"]
+[ext_resource type="Texture2D" uid="uid://bwp4f67w43uoq" path="res://art/layers/parallax-space-ring-planet.png" id="7_vivmo"]
+[ext_resource type="Texture2D" uid="uid://c27eracbc3vni" path="res://art/layers/parallax-space-stars.png" id="8_2cqfq"]
+[ext_resource type="PackedScene" uid="uid://bigfpcal8a12j" path="res://meteor.tscn" id="8_5vw27"]
+[ext_resource type="Script" uid="uid://b0hn2s3f5jtkh" path="res://asteriod.gd" id="10_vivmo"]
+[ext_resource type="Texture2D" uid="uid://bugov1227l5jn" path="res://art/layered/asteroid-2.png" id="10_w48qg"]
+
+[sub_resource type="Curve2D" id="Curve2D_0xm2m"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -52.401234, -72, 0, 0, 0, 0, 255.53687, -72, 0, 0, 0, 0, 570.8068, -64, 0, 0, 0, 0, 570.8068, 808, 0, 0, 0, 0, 270.2006, 808, 0, 0, 0, 0, -52.401234, 808, 0, 0, 0, 0, -52.401234, 368, 0, 0, 0, 0, -52.401234, -72)
+}
+point_count = 8
+
+[node name="Main" type="Node" unique_id=585145335]
+script = ExtResource("1_h2yge")
+meteor_scene = ExtResource("8_5vw27")
+mob_scene = ExtResource("2_1bvp3")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1736045164]
+
+[node name="background" type="ParallaxLayer" parent="ParallaxBackground" unique_id=658671066]
+modulate = Color(0.44, 0.44, 0.44, 1)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/background" unique_id=268048826]
+position = Vector2(116.99994, 361.99997)
+scale = Vector2(2.860294, 4.7374997)
+texture = ExtResource("4_dg77c")
+
+[node name="stars" type="ParallaxLayer" parent="ParallaxBackground" unique_id=74481647]
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/stars" unique_id=1401816441]
+position = Vector2(148, 427)
+scale = Vector2(2.5661767, 3.6875002)
+texture = ExtResource("8_2cqfq")
+
+[node name="bigplanet" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1038202410]
+script = ExtResource("5_w48qg")
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/bigplanet" unique_id=1557986789]
+position = Vector2(670.5145, 113.37499)
+scale = Vector2(3.1928515, 3.0488508)
+texture = ExtResource("5_ycdy4")
+
+[node name="ringplanet" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1784213959]
+script = ExtResource("6_w48qg")
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ringplanet" unique_id=1592454290]
+position = Vector2(487.39868, 588.28674)
+rotation = 1.3089969
+scale = Vector2(3.3880553, 2.292932)
+texture = ExtResource("7_vivmo")
+
+[node name="asteriod" type="ParallaxLayer" parent="ParallaxBackground" unique_id=1373738297]
+script = ExtResource("10_vivmo")
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/asteriod" unique_id=765311140]
+modulate = Color(0.54, 0.54, 0.54, 1)
+position = Vector2(7.9999924, 283)
+rotation = 1.3089969
+scale = Vector2(2.5667355, 2.7428303)
+texture = ExtResource("10_w48qg")
+
+[node name="Player" parent="." unique_id=1916092723 instance=ExtResource("1_ig7tw")]
+position = Vector2(238, 450)
+
+[node name="Mob_Timer" type="Timer" parent="." unique_id=607570050]
+wait_time = 0.335
+
+[node name="MeteorTimer" type="Timer" parent="." unique_id=1715156199 groups=["player"]]
+wait_time = 4.375
+
+[node name="Score_Timer" type="Timer" parent="." unique_id=170534867]
+
+[node name="Start_timer" type="Timer" parent="." unique_id=517273295]
+wait_time = 2.0
+one_shot = true
+
+[node name="Start_Position" type="Marker2D" parent="." unique_id=925436884]
+position = Vector2(238, 450)
+
+[node name="MobPath" type="Path2D" parent="." unique_id=127126576]
+position = Vector2(40.52802, 59.072727)
+scale = Vector2(0.7734174, 0.8204546)
+curve = SubResource("Curve2D_0xm2m")
+
+[node name="MobSpawnLocation" type="PathFollow2D" parent="MobPath" unique_id=1373856863]
+position = Vector2(-52.401234, -72)
+
+[node name="HUD" parent="." unique_id=1780365744 instance=ExtResource("4_1bvp3")]
+
+[node name="BGMusic" parent="." unique_id=279207563 instance=ExtResource("6_7mycd")]
+volume_db = -2.888
+
+[node name="DeathSound" type="AudioStreamPlayer2D" parent="." unique_id=214863357]
+stream = ExtResource("7_272bh")
+
+[connection signal="hit" from="Player" to="." method="_on_player_hit"]
+[connection signal="timeout" from="Mob_Timer" to="." method="_on_mob_timer_timeout"]
+[connection signal="timeout" from="MeteorTimer" to="." method="_on_meteor_timer_timeout"]
+[connection signal="timeout" from="Score_Timer" to="." method="_on_score_timer_timeout"]
+[connection signal="timeout" from="Start_timer" to="." method="_on_start_timer_timeout"]
+[connection signal="start_game" from="HUD" to="." method="new_game"]
